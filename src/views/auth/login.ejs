@@ -1,0 +1,58 @@
+<div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Recruiter Login</h3>
+        </div>
+        <div class="card-body">
+          <!-- Error Message -->
+          <% if (errorMessage) { %>
+            <div class="alert alert-danger" role="alert">
+              <%= errorMessage %>
+            </div>
+          <% } %>
+
+          <!-- Login Form -->
+          <form action="/login" method="POST">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email" 
+                placeholder="recruiter@example.com"
+                required
+              >
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                name="password" 
+                placeholder="Enter your password"
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+
+          <!-- Register Link -->
+          <div class="text-center mt-3">
+            <p>Don't have an account? <a href="/register">Register here</a></p>
+          </div>
+
+          <!-- Test Credentials -->
+          <div class="alert alert-info mt-3">
+            <strong>Test Credentials:</strong><br>
+            Email: recruiter@example.com<br>
+            Password: password123
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

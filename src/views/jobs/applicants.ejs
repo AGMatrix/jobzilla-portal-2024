@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h3 class="text-primary mb-1"><%= job.jobDesignation %></h3>
+      <h5 class="text-muted mb-3"><%= job.companyName %></h5>
+      <a href="/jobs/<%= job.id %>" class="btn btn-sm btn-outline-primary">← Back to Job Details</a>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-header bg-info text-white">
+      <h4 class="mb-0">Applicants (<%= applicants.length %>)</h4>
+    </div>
+    <div class="card-body">
+      <% if (applicants.length === 0) { %>
+        <div class="alert alert-warning">
+          <h5>No applications yet!</h5>
+          <p>Be patient, candidates will start applying soon.</p>
+        </div>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Resume</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% applicants.forEach((applicant, index) => { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td><%= applicant.name %></td>
+                  <td><%= applicant.email %></td>
+                  <td><%= applicant.contact %></td>
+                  <td>
+                    <a href="/resumes/<%= applicant.resumePath %>" target="_blank" class="btn btn-sm btn-primary">
+                      📄 Download
+                    </a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

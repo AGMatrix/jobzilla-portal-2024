@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <h2 class="text-primary mb-1"><%= job.jobDesignation %></h2>
+              <h4 class="text-muted"><%= job.companyName %></h4>
+            </div>
+            <% if (!locals.userEmail) { %>
+              <a href="/jobs/<%= job.id %>/apply" class="btn btn-success btn-lg">Apply Now</a>
+            <% } %>
+          </div>
+
+          <hr>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p><strong>📍 Location:</strong> <%= job.jobLocation %></p>
+              <p><strong>💰 Salary:</strong> <%= job.salary %></p>
+              <p><strong>📂 Category:</strong> <%= job.jobCategory %></p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>👥 Openings:</strong> <%= job.numberOfOpenings %></p>
+              <p><strong>📅 Apply By:</strong> <%= job.applyBy %></p>
+              <p><strong>📆 Posted:</strong> <%= new Date(job.jobPosted).toLocaleDateString() %></p>
+            </div>
+          </div>
+
+          <hr>
+
+          <h5 class="mb-3">Required Skills:</h5>
+          <div class="mb-4">
+            <% job.skillsRequired.forEach(skill => { %>
+              <span class="badge bg-primary me-2 mb-2" style="font-size: 1rem; padding: 0.5rem 1rem;"><%= skill %></span>
+            <% }); %>
+          </div>
+
+          <% if (locals.userEmail) { %>
+            <div class="d-flex gap-2">
+              <a href="/jobs/<%= job.id %>/applicants" class="btn btn-info">View Applicants</a>
+              <a href="/jobs/<%= job.id %>/update" class="btn btn-warning">Edit Job</a>
+              <form action="/jobs/<%= job.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this job?');">
+                <button type="submit" class="btn btn-danger">Delete Job</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <a href="/jobs" class="btn btn-outline-secondary w-100 mb-2">← Back to All Jobs</a>
+          <% if (!locals.userEmail) { %>
+            <a href="/jobs/<%= job.id %>/apply" class="btn btn-success w-100">Apply to this Job</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
